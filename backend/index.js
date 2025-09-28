@@ -3,6 +3,7 @@ import dotenv from 'dotenv';
 import connectDb from './database/db.js';
 import cookieParser from 'cookie-parser';
 import cloudinary from 'cloudinary';
+import path from 'path';
 
 dotenv.config();  // Simplified, assuming .env is in same directory
 
@@ -42,6 +43,13 @@ import songRoutes from './routes/songRoutes.js';
 // Using routes
 app.use('/api/user', userRoutes);
 app.use('/api/song', songRoutes);
+
+const __dirname =path.resolve()
+
+// app.use(express.static(path.join(__dirname, "/frontend/dist")));
+// app.get("*", (req, res) => {
+//   res.sendFile(path.join(__dirname, "frontend", "dist", "index.html"));
+// });
 
 // Connect DB and then start server
 connectDb().then(() => {

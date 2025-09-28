@@ -16,7 +16,7 @@ const router = express.Router();
 
 router.post("/album/new", isAuth, uploadFile, createAlbum);
 router.get("/album/all", isAuth, getAllAlbums);
-router.post("/new", isAuth, uploadFile, addSong);           // Corrected
+router.post("/new", isAuth, uploadFile, addSong);
 router.post("/thumbnail/:id", isAuth, uploadFile, addThumbnail);
 router.get("/single/:id", isAuth, getSingleSong);
 router.delete("/:id", isAuth, deleteSong);
